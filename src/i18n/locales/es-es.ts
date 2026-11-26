@@ -104,6 +104,7 @@ export const TEXT: I18N = {
     recipeCopy: 'Copiar texto de la receta',
     download: 'Descargar archivo original',
     sharePhoto: 'Compartir Foto',
+    sharePhotos: 'Compartir Fotos',
     shareCopy: 'Copiar Enlace',
     shareTo: 'Compartir en...',
     shareX: 'Compartir en X',
@@ -142,10 +143,15 @@ export const TEXT: I18N = {
     selectPhotosExit: 'Dejar de Seleccionar',
     editTitles: 'Editar Títulos...',
     editTitlesExit: 'Dejar de Editar Títulos',
+    app: 'Ajustes de la app',
     appInsights: 'Estadísticas de la aplicación',
+    appInsightsShort: 'Estadísticas',
     appConfig: 'Configuración de la aplicación',
+    appConfigShort: 'Configuración',
     clearCache: 'Limpiar caché',
     clearCacheSuccess: 'La caché del sitio se ha borrado',
+    // eslint-disable-next-line @stylistic/max-len
+    clearCacheConfirm: 'Esto borrará toda la caché del sitio y reconstruirá las páginas generadas estáticamente. Puede haber implicaciones de coste y rendimiento.',
     edit: 'Editar',
     favorite: 'Marcar como favorito',
     unfavorite: 'Quitar de favoritos',
@@ -157,14 +163,28 @@ export const TEXT: I18N = {
     syncUpdateColor: 'Actualizar color',
     syncUpdateColorSuccess: 'Color actualizado:',
     syncOverwrite: 'Sobrescribir',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     syncOverwriteConfirm: '¿Estás seguro de que quieres sobrescribir todos los campos de la foto? Se pueden perder datos personalizados.',
-    reupload: 'Volver a subir',
+    files: 'Archivos',
+    filesReupload: 'Volver a subir archivo',
+    filesReuploadSync: 'Volver a subir archivo y sincronizar',
+    filesRegenerateOptimized: 'Regenerar archivos optimizados',
+    filesRegenerateOptimizedShort: 'Regenerar archivos',
+    filesRegeneratingOptimized: 'Regenerando archivos optimizados ...',
+    // eslint-disable-next-line @stylistic/max-len
+    filesRegenerateOptimizedSuccess: '{{count}} archivos optimizados regenerados',
+    // eslint-disable-next-line @stylistic/max-len
+    filesRegenerateOptimizedFailure: 'Algo salió mal al regenerar los archivos optimizados',
+    reuploadReplacing: 'Reemplazando archivo ...',
+    reuploadReplacingSync: 'Reemplazando archivo y sincronizando ...',
+    reuploadSuccess: 'Archivo de foto reemplazado',
+    reuploadSuccessTitled: 'Archivo de "{{photoTitle}}" reemplazado',
+    reuploadFailure: 'Algo salió mal al reemplazar el archivo de foto',
     delete: 'Eliminar',
     deleteConfirm: '¿Estás seguro de que quieres eliminar "{{photoTitle}}"?',
     setVisibility: 'Visibilidad',
     setVisibilityPlaceholder: 'Establecer visibilidad para {{quantity}} ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     setVisibilityConfirm: '¿Estás seguro de que quieres establecer la visibilidad en "{{visibility}}" para {{quantity}}?',
     setVisibilitySuccess: 'Visibilidad actualizada para {{quantity}}',
     visibilityDefault: 'Predeterminada',
@@ -181,18 +201,18 @@ export const TEXT: I18N = {
     selectAll: 'Seleccionar todo',
     apply: 'Aplicar',
     tagPlaceholder: 'Etiquetar {{quantity}} ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     tagConfirm: '¿Estás seguro de que quieres aplicar etiquetas a {{quantity}}? Esta acción no se puede deshacer.',
     tagSuccess: '{{quantity}} etiquetadas {{tags}}',
     albumPlaceholder: 'Añadir {{quantity}} a álbumes ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     albumConfirm: '¿Estás seguro de que quieres añadir {{quantity}} a estos álbumes? Esta acción no se puede deshacer.',
     albumSuccess: '{{quantity}} añadidas a {{albums}}',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     favoriteConfirm: '¿Estás seguro de que quieres marcar como favoritas {{quantity}}?',
     favoriteSuccess: '{{quantity}} marcadas como favoritas',
     batchActionFailure: 'Algo salió mal al actualizar {{quantity}}',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     deletePhotosConfirm: '¿Estás seguro de que quieres eliminar {{quantity}}? Esta acción no se puede deshacer.',
     deletePhotosSuccess: '{{quantity}} eliminadas',
     deletePhotosFailure: 'Algo salió mal al eliminar {{quantity}}',
@@ -202,7 +222,7 @@ export const TEXT: I18N = {
     setupIncomplete: 'Finalizar configuración',
     setupSignIn: 'Inicia sesión para subir fotos',
     setupFirstPhoto: 'Añade tu primera foto',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     setupConfig: 'Cambia el nombre del sitio y otros ajustes editando las variables de entorno a las que se hace referencia en',
   },
   utility: {

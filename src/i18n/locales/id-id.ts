@@ -104,6 +104,7 @@ export const TEXT: I18N = {
     recipeCopy: 'Salin Teks Resep',
     download: 'Unduh File Asli',
     sharePhoto: 'Bagikan Foto',
+    sharePhotos: 'Bagikan Foto',
     shareCopy: 'Salin Tautan',
     shareTo: 'Bagikan ...',
     shareX: 'Bagikan di X',
@@ -142,10 +143,15 @@ export const TEXT: I18N = {
     selectPhotosExit: 'Berhenti Memilih',
     editTitles: 'Edit Judul ...',
     editTitlesExit: 'Berhenti Mengedit Judul',
+    app: 'Pengaturan Aplikasi',
     appInsights: 'Wawasan Aplikasi',
+    appInsightsShort: 'Wawasan',
     appConfig: 'Konfigurasi Aplikasi',
+    appConfigShort: 'Konfigurasi',
     clearCache: 'Bersihkan Cache',
     clearCacheSuccess: 'Cache situs telah dibersihkan',
+    // eslint-disable-next-line @stylistic/max-len
+    clearCacheConfirm: 'Ini akan membersihkan seluruh cache situs dan membangun ulang halaman yang dibuat secara statis. Mungkin ada implikasi biaya/kinerja.',
     edit: 'Edit',
     favorite: 'Favorit',
     unfavorite: 'Hapus dari Favorit',
@@ -157,14 +163,28 @@ export const TEXT: I18N = {
     syncUpdateColor: 'Perbarui warna',
     syncUpdateColorSuccess: 'Warna diperbarui:',
     syncOverwrite: 'Timpa',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     syncOverwriteConfirm: 'Apakah Anda yakin ingin menimpa semua bidang foto? Data yang disesuaikan mungkin hilang.',
-    reupload: 'Unggah ulang',
+    files: 'Berkas',
+    filesReupload: 'Unggah ulang berkas',
+    filesReuploadSync: 'Unggah ulang berkas + sinkronkan',
+    filesRegenerateOptimized: 'Buat ulang berkas yang dioptimalkan',
+    filesRegenerateOptimizedShort: 'Buat ulang berkas',
+    filesRegeneratingOptimized: 'Membuat ulang berkas yang dioptimalkan ...',
+    // eslint-disable-next-line @stylistic/max-len
+    filesRegenerateOptimizedSuccess: '{{count}} berkas yang dioptimalkan dibuat ulang',
+    // eslint-disable-next-line @stylistic/max-len
+    filesRegenerateOptimizedFailure: 'Terjadi kesalahan saat membuat ulang berkas yang dioptimalkan',
+    reuploadReplacing: 'Mengganti berkas ...',
+    reuploadReplacingSync: 'Mengganti berkas + menyinkronkan ...',
+    reuploadSuccess: 'Berkas foto diganti',
+    reuploadSuccessTitled: 'Berkas "{{photoTitle}}" diganti',
+    reuploadFailure: 'Terjadi kesalahan saat mengganti berkas foto',
     delete: 'Hapus',
     deleteConfirm: 'Apakah Anda yakin ingin menghapus "{{photoTitle}}"?',
     setVisibility: 'Visibilitas',
     setVisibilityPlaceholder: 'Atur visibilitas untuk {{quantity}} ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     setVisibilityConfirm: 'Apakah Anda yakin ingin mengatur visibilitas ke "{{visibility}}" untuk {{quantity}}?',
     setVisibilitySuccess: 'Visibilitas diperbarui untuk {{quantity}}',
     visibilityDefault: 'Default',
@@ -181,17 +201,17 @@ export const TEXT: I18N = {
     selectAll: 'Pilih Semua',
     apply: 'Terapkan',
     tagPlaceholder: 'Tandai {{quantity}} ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     tagConfirm: 'Apakah Anda yakin ingin menerapkan tag ke {{quantity}}? Tindakan ini tidak dapat dibatalkan.',
     tagSuccess: '{{quantity}} ditandai {{tags}}',
     albumPlaceholder: 'Tambahkan {{quantity}} ke album ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     albumConfirm: 'Apakah Anda yakin ingin menambahkan {{quantity}} ke album ini? Tindakan ini tidak dapat dibatalkan.',
     albumSuccess: '{{quantity}} ditambahkan ke {{albums}}',
     favoriteConfirm: 'Apakah Anda yakin ingin menyukai {{quantity}}?',
     favoriteSuccess: '{{quantity}} disukai',
     batchActionFailure: 'Terjadi kesalahan saat memperbarui {{quantity}}',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     deletePhotosConfirm: 'Apakah Anda yakin ingin menghapus {{quantity}}? Tindakan ini tidak dapat dibatalkan.',
     deletePhotosSuccess: '{{quantity}} dihapus',
     deletePhotosFailure: 'Terjadi kesalahan saat menghapus {{quantity}}',

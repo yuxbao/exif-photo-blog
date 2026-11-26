@@ -16,7 +16,7 @@ export const PHOTO_DEFAULT_LIMIT = 100;
 const CHARACTERS_TO_REMOVE = [',', '/'];
 const CHARACTERS_TO_REPLACE = ['+', '&', '|', ':', '_', ' '];
 
-const parameterizeForDb = (field: string) =>
+export const parameterizeForDb = (field: string) =>
   `REGEXP_REPLACE(
     REGEXP_REPLACE(
       LOWER(TRIM(${field})),
@@ -44,8 +44,9 @@ export type PhotoQueryOptions = {
   photoIds?: string[]
 };
 
+// Treat any unexpected value as sensitive since actions accept client input
 export const areOptionsSensitive = (options: PhotoQueryOptions) =>
-  options.hidden === 'include' || options.hidden === 'only';
+  options.hidden !== undefined && options.hidden !== 'exclude';
 
 export const getJoinsFromOptions = (options: PhotoQueryOptions) =>
   options.album
@@ -81,12 +82,13 @@ export const getWheresFromOptions = (
   let valuesIndex = initialValuesIndex;
 
   switch (hidden) {
-    case 'exclude':
-      wheres.push('hidden IS NOT TRUE');
+    case 'include':
       break;
     case 'only':
       wheres.push('hidden IS TRUE');
       break;
+    default:
+      wheres.push('hidden IS NOT TRUE');
   }
 
   if (excludeFromFeeds) {
@@ -105,7 +107,7 @@ export const getWheresFromOptions = (
     wheresValues.push(updatedBefore.toISOString());
   }
   if (query) {
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     wheres.push(`CONCAT(title, ' ', caption, ' ', semantic_description) ILIKE $${valuesIndex++}`);
     wheresValues.push(`%${query.toLocaleLowerCase()}%`);
   }
@@ -115,10 +117,10 @@ export const getWheresFromOptions = (
   }
   if (recent) {
     // Newest upload must be within past 2 weeks
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     wheres.push('(SELECT MAX(created_at) FROM photos) >= (now() - INTERVAL \'14 days\')');
     // Selects must be within 1 week of newest upload
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     wheres.push('created_at >= (SELECT MAX(created_at) - INTERVAL \'7 days\' FROM photos)');
   }
   if (year) {
@@ -159,7 +161,8 @@ export const getWheresFromOptions = (
     wheres.push(`recipe_title=$${valuesIndex++}`);
     wheresValues.push(recipe);
   }
-  if (focal) {
+  // Compare against undefined so focal lengths of 0 are filtered
+  if (focal !== undefined) {
     wheres.push(`focal_length=$${valuesIndex++}`);
     wheresValues.push(focal);
   }

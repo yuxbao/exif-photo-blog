@@ -104,6 +104,7 @@ export const TEXT: I18N = {
     recipeCopy: 'Copy Recipe Text',
     download: 'Download Original File',
     sharePhoto: 'Share Photo',
+    sharePhotos: 'Share Photos',
     shareCopy: 'Copy Link',
     shareTo: 'Share ...',
     shareX: 'Share on X',
@@ -142,10 +143,15 @@ export const TEXT: I18N = {
     selectPhotosExit: 'Stop Selecting',
     editTitles: 'Edit Titles ...',
     editTitlesExit: 'Stop Editing Titles',
+    app: 'App Settings',
     appInsights: 'App Insights',
+    appInsightsShort: 'Insights',
     appConfig: 'App Configuration',
+    appConfigShort: 'Configuration',
     clearCache: 'Clear Cache',
     clearCacheSuccess: 'Site cache has been cleared',
+    // eslint-disable-next-line @stylistic/max-len
+    clearCacheConfirm: 'This will clear the entire site cache and rebuild any statically generated pages. There may be cost/performance implications.',
     edit: 'Edit',
     favorite: 'Favourite',
     unfavorite: 'Unfavourite',
@@ -157,14 +163,27 @@ export const TEXT: I18N = {
     syncUpdateColor: 'Update color',
     syncUpdateColorSuccess: 'Color updated:',
     syncOverwrite: 'Overwrite',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     syncOverwriteConfirm: 'Are you sure you want to overwrite all photo fields? Customised data may be lost.',
-    reupload: 'Reupload',
+    files: 'Files',
+    filesReupload: 'Reupload file',
+    filesReuploadSync: 'Reupload file + sync',
+    filesRegenerateOptimized: 'Regenerate optimized files',
+    filesRegenerateOptimizedShort: 'Regenerate files',
+    filesRegeneratingOptimized: 'Regenerating optimized files ...',
+    filesRegenerateOptimizedSuccess: '{{count}} optimized files regenerated',
+    // eslint-disable-next-line @stylistic/max-len
+    filesRegenerateOptimizedFailure: 'Something went wrong regenerating optimized files',
+    reuploadReplacing: 'Replacing file ...',
+    reuploadReplacingSync: 'Replacing file + syncing ...',
+    reuploadSuccess: 'Photo file replaced',
+    reuploadSuccessTitled: '"{{photoTitle}}" file replaced',
+    reuploadFailure: 'Something went wrong replacing photo file',
     delete: 'Delete',
     deleteConfirm: 'Are you sure you want to delete "{{photoTitle}}?"',
     setVisibility: 'Visibility',
     setVisibilityPlaceholder: 'Set visibility for {{quantity}} ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     setVisibilityConfirm: 'Are you sure you want to set visibility to "{{visibility}}" for {{quantity}}?',
     setVisibilitySuccess: 'Visibility updated for {{quantity}}',
     visibilityDefault: 'Default',
@@ -181,17 +200,17 @@ export const TEXT: I18N = {
     selectAll: 'Select All',
     apply: 'Apply',
     tagPlaceholder: 'Tag {{quantity}} ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     tagConfirm: 'Are you sure you want to apply tags to {{quantity}}? This action cannot be undone.',
     tagSuccess: '{{quantity}} tagged {{tags}}',
     albumPlaceholder: 'Add {{quantity}} to albums ...',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     albumConfirm: 'Are you sure you want to add {{quantity}} to these albums? This action cannot be undone.',
     albumSuccess: '{{quantity}} added to {{albums}}',
     favoriteConfirm: 'Are you sure you want to favourite {{quantity}}?',
     favoriteSuccess: '{{quantity}} favourited',
     batchActionFailure: 'Something went wrong updating {{quantity}}',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     deletePhotosConfirm: 'Are you sure you want to delete {{quantity}}? This action cannot be undone.',
     deletePhotosSuccess: '{{quantity}} deleted',
     deletePhotosFailure: 'Something went wrong deleting {{quantity}}',
@@ -201,7 +220,7 @@ export const TEXT: I18N = {
     setupIncomplete: 'Finish Setup',
     setupSignIn: 'Sign in to upload photos',
     setupFirstPhoto: 'Add your first photo',
-    // eslint-disable-next-line max-len
+    // eslint-disable-next-line @stylistic/max-len
     setupConfig: 'Change the site name and other configuration by editing environment variables referenced in',
   },
   utility: {

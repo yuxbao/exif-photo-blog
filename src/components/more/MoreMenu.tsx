@@ -10,10 +10,13 @@ import {
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { clsx } from 'clsx/lite';
 import { FiMoreHorizontal } from 'react-icons/fi';
-import MoreMenuItem from './MoreMenuItem';
+import MoreMenuItem, { getMenuIconSlotClass } from './MoreMenuItem';
 import { clearGlobalFocus } from '@/utility/dom';
 import { FaChevronRight } from 'react-icons/fa6';
-import { MENU_SURFACE_STYLES } from '../primitives/surface';
+import {
+  getMenuItemColorClasses,
+  MENU_SURFACE_STYLES,
+} from '../primitives/surface';
 
 type MoreMenuOpenListener = (menuId: string) => void;
 
@@ -34,16 +37,17 @@ export type MoreMenuSubmenu = {
   label: string
   labelComplex?: ReactNode
   icon?: ReactNode
+  iconWide?: boolean
 } & (
   | { items: ComponentProps<typeof MoreMenuItem>[], sections?: never }
   // Sections render as groups separated by a dividing line
   | { sections: MoreMenuSection[], items?: never }
-)
+);
 
 export type MoreMenuSection = {
   label?: string
   items: (ComponentProps<typeof MoreMenuItem> | MoreMenuSubmenu)[]
-}
+};
 
 const isSubmenu = (
   item: MoreMenuSection['items'][number],
@@ -127,28 +131,31 @@ export default function MoreMenu({
             isSubmenu(item)
               ? <DropdownMenu.DropdownMenuSub key={item.label}>
                 <DropdownMenu.SubTrigger asChild>
-                  <div className="mx-1 focus:outline-none">
+                  <div className="px-1 focus:outline-none">
                     <div className={clsx(
-                      'link outline-none focus:outline-none',
-                      'inline-flex w-full items-center h-8.5',
-                      'rounded-sm p-2.5',
-                      'items-center gap-1.5',
-                      'text-sm text-main hover:text-main',
-                      'hover:bg-gray-100/90 active:bg-gray-200/75',
-                      'dark:hover:bg-gray-800/60 dark:active:bg-gray-900/80',
+                      'outline-none focus:outline-none',
+                      'flex items-center h-8.5 gap-3',
+                      'px-2 py-2 rounded-lg',
+                      'text-base text-main hover:text-main',
+                      getMenuItemColorClasses(),
                       'select-none',
                       'cursor-pointer',
                       'whitespace-nowrap',
                     )}>
-                      {item.icon && <div className="w-4.5">
-                        {item.icon}
-                      </div>}
-                      <span className="grow min-w-0 text-left">
-                        {item.labelComplex ?? item.label}
+                      <span className={clsx(
+                        'inline-flex items-center gap-1.5 grow min-w-0',
+                      )}>
+                        {item.icon &&
+                          <span className={getMenuIconSlotClass(item.iconWide)}>
+                            {item.icon}
+                          </span>}
+                        <span className="grow min-w-0 text-left">
+                          {item.labelComplex ?? item.label}
+                        </span>
                       </span>
                       <FaChevronRight
                         size={11}
-                        className="text-dim ml-1"
+                        className="text-dim shrink-0"
                       />
                     </div>
                   </div>
@@ -156,6 +163,7 @@ export default function MoreMenu({
                 <DropdownMenu.Portal>
                   <DropdownMenu.SubContent
                     className={MENU_SURFACE_STYLES}
+                    sideOffset={-4}
                   >
                     {renderSections(item.sections ?? [{ items: item.items }])}
                   </DropdownMenu.SubContent>

@@ -1,4 +1,4 @@
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 import { Photo } from '@/photo';
 import { PhotoSetCategory } from '@/category';
 import { getBaseUrl, GRID_HOMEPAGE_ENABLED } from './config';
@@ -17,6 +17,8 @@ export const PATH_ADMIN                 = '/admin';
 export const PATH_API                   = '/api';
 export const PATH_SIGN_IN               = '/sign-in';
 export const PATH_OG                    = '/og';
+export const PATH_HOME_IMAGE            = '/home-image';
+export const PATH_TEMPLATE_IMAGE        = '/template-image';
 
 // Core: inferred
 export const PATH_GRID_INFERRED = GRID_HOMEPAGE_ENABLED
@@ -25,6 +27,9 @@ export const PATH_GRID_INFERRED = GRID_HOMEPAGE_ENABLED
 export const PATH_FULL_INFERRED = GRID_HOMEPAGE_ENABLED
   ? PATH_FULL
   : PATH_ROOT;
+export const PATH_HOME_INFERRED = GRID_HOMEPAGE_ENABLED
+  ? PATH_ROOT
+  : PATH_FULL_INFERRED;
 
 // Modifiers
 const EDIT = 'edit';
@@ -76,6 +81,7 @@ export const PATH_ADMIN_PHOTOS          = `${PATH_ADMIN}/photos`;
 export const PATH_ADMIN_PHOTOS_UPDATES  = `${PATH_ADMIN_PHOTOS}/updates`;
 export const PATH_ADMIN_UPLOADS         = `${PATH_ADMIN}/uploads`;
 export const PATH_ADMIN_ALBUMS          = `${PATH_ADMIN}/albums`;
+export const PATH_ADMIN_ALBUM_NEW       = `${PATH_ADMIN_ALBUMS}/new`;
 export const PATH_ADMIN_TAGS            = `${PATH_ADMIN}/tags`;
 export const PATH_ADMIN_RECIPES         = `${PATH_ADMIN}/recipes`;
 export const PATH_ADMIN_CONFIGURATION   = `${PATH_ADMIN}/configuration`;
@@ -283,7 +289,7 @@ export const ABSOLUTE_PATH_GRID =
   `${getBaseUrl()}${PATH_GRID}`;
 
 export const ABSOLUTE_PATH_FULL =
-  `${getBaseUrl()}${PATH_FULL}`;
+  `${getBaseUrl()}${PATH_FULL_INFERRED}`;
 
 export const ABSOLUTE_PATH_FEED_JSON =
   `${getBaseUrl()}${PATH_FEED_JSON}`;
@@ -292,7 +298,7 @@ export const ABSOLUTE_PATH_RSS_XML =
   `${getBaseUrl()}${PATH_RSS_XML}`;
 
 export const ABSOLUTE_PATH_HOME_IMAGE =
-  `${getBaseUrl()}/home-image`;
+  `${getBaseUrl()}${PATH_HOME_IMAGE}`;
 
 export const absolutePathForPhoto = (
   params: PhotoPathParams,
@@ -500,6 +506,9 @@ export const isPathTopLevelAdmin = (pathname?: string) =>
 export const isPathAdminPhotos = (pathname?: string) =>
   checkPathPrefix(pathname, PATH_ADMIN_PHOTOS);
 
+export const isPathAdminPhotoEdit = (pathname = '') =>
+  new RegExp(`^${PATH_ADMIN_PHOTOS}/[^/]+/${EDIT}/?$`).test(pathname);
+
 export const isPathAdminInsights = (pathname?: string) =>
   checkPathPrefix(pathname, PATH_ADMIN_INSIGHTS);
 
@@ -509,6 +518,14 @@ export const isPathAdminConfiguration = (pathname?: string) =>
 export const isPathAdminInfo = (pathname?: string) =>
   isPathAdminInsights(pathname) ||
   isPathAdminConfiguration(pathname);
+
+// Accept /photos/* and /t/* paths, but serve /p/* and /tag/*
+export const getPathAliasTarget = (pathname = '') => {
+  const photo = pathname.match(/^\/photos\/(.+)$/)?.[1];
+  if (photo) { return `${PREFIX_PHOTO}/${photo}`; }
+  const tag = pathname.match(/^\/t\/(.+)$/)?.[1];
+  if (tag) { return `${PREFIX_TAG}/${tag}`; }
+};
 
 export const isPathProtected = (pathname?: string) =>
   checkPathPrefix(pathname, PATH_ADMIN) ||

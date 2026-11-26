@@ -30,10 +30,9 @@ import { IoCheckmarkCircleOutline, IoSyncCircle } from 'react-icons/io5';
 import clsx from 'clsx/lite';
 import { PATH_ADMIN_PHOTOS_UPDATES } from '@/app/path';
 import { LiaBroomSolid } from 'react-icons/lia';
-import { IoMdGrid } from 'react-icons/io';
 import { RiSpeedMiniLine } from 'react-icons/ri';
 import AdminLink from '../AdminLink';
-import AdminEmptyState from '../AdminEmptyState';
+import EmptyState from '@/components/EmptyState';
 import { pluralize } from '@/utility/string';
 import Tooltip from '@/components/Tooltip';
 import { useAppState } from '@/app/AppState';
@@ -158,7 +157,6 @@ export default function AdminAppInsightsClient({
     noConfiguredMetaDescription,
     photosNeedSync,
     photoMatting,
-    gridFirst,
     noStaticOptimization,
   } = insights;
 
@@ -305,7 +303,7 @@ export default function AdminAppInsightsClient({
             icon={<IconNext className="translate-y-px" />}
             content={<>
               <Link
-                // eslint-disable-next-line max-len
+                // eslint-disable-next-line @stylistic/max-len
                 href={`https://github.com/vercel/next.js/releases/tag/v${nextVersion}`}
                 target="blank"
               >
@@ -313,7 +311,7 @@ export default function AdminAppInsightsClient({
               </Link>
               {' '}
               <Link
-                // eslint-disable-next-line max-len
+                // eslint-disable-next-line @stylistic/max-len
                 href={`https://github.com/facebook/react/releases/tag/v${reactVersion}`}
                 className="text-dim hover:text-medium active:text-dim"
                 target="blank"
@@ -325,7 +323,7 @@ export default function AdminAppInsightsClient({
           {nodeVersion && <ScoreCardRow
             icon={<IconNode className="translate-y-px" />}
             content={<Link
-              // eslint-disable-next-line max-len
+              // eslint-disable-next-line @stylistic/max-len
               href={`https://github.com/nodejs/node/releases/tag/v${nodeVersion}`}
               target="blank"
             >
@@ -506,28 +504,13 @@ export default function AdminAppInsightsClient({
                 />
               </>}
             />}
-            {(gridFirst || debug) && <ScoreCardRow
-              icon={<IoMdGrid size={18} className="translate-y-[-1px]" />}
-              content="Grid homepage"
-              expandContent={<>
-                Now that you have enough photos, consider switching your
-                {' '}
-                default view to grid by setting
-                {' '}
-                <EnvVar
-                  variable="NEXT_PUBLIC_GRID_HOMEPAGE"
-                  value="1"
-                  trailingContent="."
-                />
-              </>}
-            />}
           </>
-          : <AdminEmptyState
+          : <EmptyState
             icon={<IoCheckmarkCircleOutline />}
             includeContainer={false}
           >
             No recommendations found
-          </AdminEmptyState>}
+          </EmptyState>}
       </ScoreCard>
       <ScoreCard title="Library Stats">
         {(photosNeedSync || debug) && <ScoreCardRow

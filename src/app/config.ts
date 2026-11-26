@@ -50,7 +50,7 @@ export const VERCEL_GIT_COMMIT_SHA_SHORT = VERCEL_GIT_COMMIT_SHA
   : undefined;
 export const IS_VERCEL_GIT_PROVIDER_GITHUB = VERCEL_GIT_PROVIDER === 'github';
 export const VERCEL_GIT_COMMIT_URL = IS_VERCEL_GIT_PROVIDER_GITHUB
-  // eslint-disable-next-line max-len
+  // eslint-disable-next-line @stylistic/max-len
   ? `https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}/commit/${VERCEL_GIT_COMMIT_SHA}`
   : undefined;
 
@@ -407,6 +407,8 @@ export const HIGH_DENSITY_GRID =
 
 // DESIGN
 
+export const EXPRESSIVE_LAYOUT_ENABLED =
+  process.env.NEXT_PUBLIC_DISABLE_EXPRESSIVE_LAYOUT !== '1';
 export const DEFAULT_THEME =
   process.env.NEXT_PUBLIC_DEFAULT_THEME === 'dark'
     ? 'dark'
@@ -415,6 +417,10 @@ export const DEFAULT_THEME =
       : 'system';
 export const UPPERCASE_TITLES =
   process.env.NEXT_PUBLIC_DISABLE_UPPERCASE_TITLES !== '1';
+export const PHOTO_TITLE_SERIF =
+  process.env.NEXT_PUBLIC_DISABLE_SERIF_FONT !== '1';
+export const PHOTO_COLOR_BAR =
+  process.env.NEXT_PUBLIC_SHOW_PHOTO_COLOR_BARS === '1';
 export const MATTE_PHOTOS =
   process.env.NEXT_PUBLIC_MATTE_PHOTOS === '1';
 export const MATTE_COLOR =
@@ -440,6 +446,13 @@ export const SOCIAL_NETWORKS = parseSocialKeysFromString(
 );
 export const SITE_FEEDS_ENABLED =
   process.env.NEXT_PUBLIC_SITE_FEEDS === '1';
+export const BLOCK_AI_CRAWLERS: 'all' | 'some' | 'none' = (() => {
+  switch ((process.env.BLOCK_AI_CRAWLERS ?? '').toLowerCase()) {
+    case 'all': return 'all';
+    case 'none': return 'none';
+    default: return 'some';
+  }
+})();
 
 // SCRIPTS & ANALYTICS
 
@@ -578,6 +591,7 @@ export const APP_CONFIGURATION = {
   hasGridDensityPreference:
     Boolean(process.env.NEXT_PUBLIC_SHOW_LARGE_THUMBNAILS),
   // Design
+  isExpressiveLayoutEnabled: EXPRESSIVE_LAYOUT_ENABLED,
   hasDefaultTheme: Boolean(process.env.NEXT_PUBLIC_DEFAULT_THEME),
   defaultTheme: DEFAULT_THEME,
   arePhotosMatted: MATTE_PHOTOS,
@@ -587,6 +601,8 @@ export const APP_CONFIGURATION = {
   matteColor: MATTE_COLOR,
   matteColorDark: MATTE_COLOR_DARK,
   arePhotoTitlesUppercase: UPPERCASE_TITLES,
+  arePhotoTitlesSerif: PHOTO_TITLE_SERIF,
+  arePhotoColorBarsShown: PHOTO_COLOR_BAR,
   areFoldersTinted: TINT_FOLDERS,
   hasHighDensityPreviews: HIGH_DENSITY_PREVIEWS,
   isOgTextBottomAligned: OG_TEXT_BOTTOM_ALIGNMENT,
@@ -595,6 +611,8 @@ export const APP_CONFIGURATION = {
   hasSocialKeys: Boolean(process.env.NEXT_PUBLIC_SOCIAL_NETWORKS),
   socialKeys: SOCIAL_NETWORKS,
   areSiteFeedsEnabled: SITE_FEEDS_ENABLED,
+  hasBlockAiCrawlers: Boolean(process.env.BLOCK_AI_CRAWLERS),
+  blockAiCrawlers: BLOCK_AI_CRAWLERS,
   // Scripts & Analytics
   hasPageScriptUrls: PAGE_SCRIPT_URLS.length > 0,
   pageScriptUrls: PAGE_SCRIPT_URLS,
